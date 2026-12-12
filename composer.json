@@ -1,0 +1,33 @@
+{
+    "name": "tly-pay/tly-pay",
+    "description": "Crypto payments for Shopware 6.7 with TLY Pay: account connection, embedded checkout and order updates",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "shopware/core": ">=6.7.0 <6.8.0",
+        "shopware/administration": ">=6.7.0 <6.8.0",
+        "shopware/storefront": ">=6.7.0 <6.8.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "TlyPay\\TlyPay",
+        "label": {
+            "de-DE": "TLY Pay",
+            "en-GB": "TLY Pay"
+        },
+        "description": {
+            "de-DE": "Kryptozahlungen mit TLY Pay: Kontoverbindung, eingebetteter Checkout und automatische Bestellaktualisierung.",
+            "en-GB": "Crypto payments with TLY Pay: account connection, embedded checkout and automatic order updates."
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "TlyPay\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "TLY Pay"
+        }
+    ]
+}

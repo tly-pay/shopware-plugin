@@ -1,0 +1,17 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_body_script %}
+    {{ parent() }}
+    {% set tlyPayEmbedded = page.extensions.tlyPay.embedded ?? null %}
+    {% if tlyPayEmbedded %}
+        <div hidden data-tly-pay-checkout data-config="{{ tlyPayEmbedded|merge({text: {
+            partially_paid: 'tlyPay.checkout.partially_paid'|trans,
+            expired: 'tlyPay.checkout.expired'|trans,
+            cancelled: 'tlyPay.checkout.cancelled'|trans,
+            review_required: 'tlyPay.checkout.review_required'|trans,
+            closed: 'tlyPay.checkout.closed'|trans,
+            continue: 'tlyPay.checkout.continue'|trans
+        }})|json_encode }}"></div>
+        <script src="{{ asset('bundles/tlypay/checkout.js', 'asset') }}" defer></script>
+    {% endif %}
+{% endblock %}

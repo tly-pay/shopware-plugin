@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "js/tly-pay-B2D12C2B.js",
+    "name": "tly-pay",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "css/tly-pay-F8215605.css"
+    ]
+  }
+}

@@ -1,0 +1,230 @@
+{% block tly_pay_settings %}
+<div class="tly-pay-panels">
+    <section id="tly-pay-setup-guide" class="tly-pay-panel">
+        <h2 class="tly-pay-panel__title">{{ $t(`tly-pay.connection.heading.${state}`) }}</h2>
+        <template v-if="state === 'pending'">
+            <p>{{ status.display_name }} &mdash; {{ $t('tly-pay.connection.walletText') }}</p>
+            <p>{{ $t('tly-pay.connection.walletRecheck') }}</p>
+        </template>
+        <p v-else-if="state === 'ok'">{{ status.display_name }} &mdash; {{ $t('tly-pay.connection.text.ok') }}</p>
+        <p v-else>{{ $t(`tly-pay.connection.text.${state}`) }}</p>
+        <template v-if="state !== 'ok'">
+            <ol>
+                <li>{{ $t('tly-pay.connection.step1') }}</li>
+                <li>{{ $t('tly-pay.connection.step2') }}</li>
+                <li>{{ $t('tly-pay.connection.step3') }}</li>
+            </ol>
+            <p>{{ $t('tly-pay.connection.requirements') }}</p>
+        </template>
+        <p v-if="status.connected" class="tly-pay-panel__hint">{{ $t('tly-pay.connection.paymentMethodHint') }}</p>
+        <sw-single-select
+            v-if="!status.connected"
+            :label="$t('tly-pay.connection.domain')"
+            :options="domainOptions"
+            :value="domainId"
+            @update:value="$emit('update:domainId', $event)"
+        />
+        <div role="status" aria-live="polite">
+            <mt-banner v-if="popupState === 'open'" variant="info">
+                {{ $t('tly-pay.connection.popupOpen') }}
+                <mt-button variant="secondary" size="small" @click="$emit('refresh')">{{ $t('tly-pay.connection.refresh') }}</mt-button>
+            </mt-banner>
+        </div>
+        <mt-button :variant="state === 'ok' ? 'secondary' : 'primary'" :disabled="!canConnect" @click="$emit('connect')">
+            {{ status.connected ? $t('tly-pay.connection.reconnect') : $t('tly-pay.connection.connect') }}
+        </mt-button>
+    </section>
+
+    <section id="tly-pay-checkout" class="tly-pay-panel">
+        <h2 class="tly-pay-panel__title">{{ $t('tly-pay.checkout.title') }}</h2>
+        <p>{{ $t('tly-pay.checkout.text') }}</p>
+        <fieldset class="tly-pay-choice">
+            <legend class="sw-sr-only">{{ $t('tly-pay.checkout.legend') }}</legend>
+            <label v-for="mode in modes" :key="mode" class="tly-pay-choice__option">
+                <input v-model="checkoutMode" type="radio" class="tly-pay-choice__input" name="tly-pay-checkout-mode" :value="mode">
+                <span class="tly-pay-choice__card">
+                    <span class="tly-pay-choice__title">{{ $t(`tly-pay.checkout.${mode}.label`) }}</span>
+                    <span class="tly-pay-choice__text">{{ $t(`tly-pay.checkout.${mode}.text`) }}</span>
+                    <span class="tly-pay-choice__check" aria-hidden="true"></span>
+                </span>
+            </label>
+        </fieldset>
+        <div id="tly-pay-checkout-appearance" class="tly-pay-appearance">
+            <h3 class="tly-pay-appearance__title">{{ $t('tly-pay.appearance.title') }}</h3>
+            <p class="tly-pay-appearance__desc">{{ $t('tly-pay.appearance.text') }}</p>
+            <div v-if="!hasAccepted" class="tly-pay-appearance__empty">
+                <span class="tly-pay-appearance__empty-icons" aria-hidden="true">
+                    <img v-for="option in iconOptions.slice(0, 5)" :key="option.mark" :src="option.src" alt="" width="24" height="24">
+                </span>
+                <span>{{ $t('tly-pay.appearance.empty') }}</span>
+            </div>
+            <div v-else class="tly-pay-appearance__body">
+                <div class="tly-pay-appearance__stage">
+                    <span class="tly-pay-appearance__stage-label">{{ $t('tly-pay.appearance.preview') }}</span>
+                    <span class="tly-pay-appearance__stage-hint">{{ $t('tly-pay.appearance.previewHint') }}</span>
+                    <div class="tly-pay-appearance__stage-inner">
+                        <div id="tly-pay-checkout-preview" class="tly-pay-preview">
+                            <span class="tly-pay-preview__radio" aria-hidden="true"></span>
+                            <div class="tly-pay-preview__label">
+                                <strong class="tly-pay-preview__title">{{ title }}</strong>
+                                <span v-if="shownIcons.length > 0" class="tly-pay-preview__icons">
+                                    <img v-for="icon in shownIcons" :key="icon.mark" :src="icon.src" :alt="icon.label" width="24" height="24">
+                                </span>
+                                <p v-if="coinNames" class="tly-pay-preview__names">{{ coinNamesText }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tly-pay-appearance__controls">
+                    <fieldset class="tly-pay-appearance__picker">
+                        <legend class="sw-sr-only">{{ $t('tly-pay.appearance.iconsLegend') }}</legend>
+                        <div
+                            v-for="group in iconGroups"
+                            :key="group.name"
+                            class="tly-pay-appearance__group"
+                            role="group"
+                            :aria-labelledby="`tly-pay-appearance-group-${group.name}`"
+                        >
+                            <p :id="`tly-pay-appearance-group-${group.name}`" class="tly-pay-appearance__group-title">
+                                <span :class="['tly-pay-appearance__dot', { 'tly-pay-appearance__dot--off': group.name !== 'accepted' }]" aria-hidden="true"></span>
+                                {{ $t(`tly-pay.appearance.group.${group.name}`) }}
+                            </p>
+                            <div class="tly-pay-appearance__coins">
+                                <label
+                                    v-for="option in group.options"
+                                    :key="option.mark"
+                                    class="tly-pay-coin"
+                                    :title="option.mark === 'usdt' ? $t('tly-pay.appearance.usdtTitle') : null"
+                                >
+                                    <input
+                                        type="checkbox"
+                                        class="tly-pay-coin__input"
+                                        name="tly-pay-checkout-icons"
+                                        :value="option.mark"
+                                        :checked="checkoutIcons.includes(option.mark)"
+                                        @change="onIcon(option.mark, $event.target.checked)"
+                                    >
+                                    <span class="tly-pay-coin__tile">
+                                        <span class="tly-pay-coin__check" aria-hidden="true">
+                                            <svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 6.3 5 8.6l4.5-5"/></svg>
+                                        </span>
+                                        <img class="tly-pay-coin__icon" :src="option.src" alt="" width="26" height="26">
+                                        <span class="tly-pay-coin__name">{{ option.label }}</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <div class="tly-pay-appearance__notes" aria-live="polite">
+                        <p v-if="unaccepted.length > 0" id="tly-pay-appearance-warn" class="tly-pay-appearance__note tly-pay-appearance__note--warn">
+                            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2 15 14H1L8 1.2Zm-.8 4.6v4h1.6v-4H7.2Zm0 5.4v1.6h1.6v-1.6H7.2Z"/></svg>
+                            <span>
+                                {{ warnParts[0] }}<b>{{ unacceptedText }}</b>{{ warnParts[1] }}
+                                <a
+                                    v-if="status.console_origin"
+                                    class="tly-pay-appearance__enable"
+                                    :href="status.console_origin"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >{{ $t('tly-pay.appearance.enable') }}</a>
+                            </span>
+                        </p>
+                        <p v-else-if="shownIcons.length === 0" id="tly-pay-appearance-none" class="tly-pay-appearance__note tly-pay-appearance__note--quiet">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4M8 4.8v.6"/></svg>
+                            <span>{{ $t('tly-pay.appearance.none') }}</span>
+                        </p>
+                    </div>
+                    <details class="tly-pay-appearance__text">
+                        <summary>
+                            <svg class="tly-pay-appearance__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>
+                            <span class="tly-pay-appearance__text-label">{{ $t('tly-pay.appearance.customize') }}</span>
+                            <span class="tly-pay-appearance__values">
+                                <span>{{ title }}</span>
+                                <span class="tly-pay-appearance__values-names">{{ coinNames ? $t('tly-pay.appearance.namesShown') : $t('tly-pay.appearance.namesHidden') }}</span>
+                            </span>
+                        </summary>
+                        <div class="tly-pay-appearance__text-body">
+                            <div class="tly-pay-appearance__field">
+                                <span class="tly-pay-appearance__field-label">{{ $t('tly-pay.appearance.titleLabel') }}</span>
+                                <div class="tly-pay-appearance__field-row">
+                                    <span id="tly-pay-appearance-title" class="tly-pay-appearance__title-value">{{ title }}</span>
+                                    <router-link v-if="titleRoute" class="tly-pay-appearance__edit" :to="titleRoute">
+                                        {{ $t('tly-pay.appearance.titleEdit') }}
+                                    </router-link>
+                                </div>
+                                <p class="tly-pay-appearance__meta">{{ $t('tly-pay.appearance.titleHelp') }}</p>
+                            </div>
+                            <label class="tly-pay-appearance__switch">
+                                <input
+                                    v-model="coinNames"
+                                    type="checkbox"
+                                    role="switch"
+                                    class="tly-pay-appearance__switch-input"
+                                    name="tly-pay-checkout-coin-names"
+                                    aria-describedby="tly-pay-appearance-names-example"
+                                >
+                                <span class="tly-pay-appearance__switch-track" aria-hidden="true"></span>
+                                <span>
+                                    {{ $t('tly-pay.appearance.names') }}
+                                    <small id="tly-pay-appearance-names-example">{{ $t('tly-pay.appearance.adds', { sentence: coinNamesText }) }}</small>
+                                </span>
+                            </label>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            <div class="tly-pay-appearance__actions">
+                <span class="tly-pay-appearance__save">
+                    <mt-button variant="primary" :disabled="busy || !dirty" @click="saveCheckout">
+                        {{ $t('tly-pay.appearance.save') }}
+                    </mt-button>
+                    <span class="tly-pay-appearance__status" role="status">{{ dirty ? $t('tly-pay.appearance.unsaved') : '' }}</span>
+                </span>
+                <button
+                    v-if="hasAccepted"
+                    type="button"
+                    :class="['tly-pay-appearance__sync', { 'is-busy': syncing }]"
+                    :title="$t('tly-pay.appearance.syncTitle')"
+                    :disabled="busy"
+                    @click="syncIcons"
+                >
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M13.5 2.5v3h-3"/></svg>
+                    <span>{{ syncing ? $t('tly-pay.appearance.syncing') : $t('tly-pay.appearance.sync') }}</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <details id="tly-pay-advanced" class="tly-pay-panel tly-pay-advanced">
+        <summary class="tly-pay-advanced__summary">
+            <span class="tly-pay-panel__title">{{ $t('tly-pay.advanced.title') }}</span>
+            <span class="tly-pay-advanced__chevron" aria-hidden="true"></span>
+        </summary>
+        <p class="tly-pay-advanced__note">{{ $t('tly-pay.advanced.note') }}</p>
+        <div class="tly-pay-advanced__body">
+            <fieldset class="tly-pay-choice tly-pay-choice--sites">
+                <legend class="sw-sr-only">{{ $t('tly-pay.advanced.legend') }}</legend>
+                <label v-for="site in sites" :key="site" class="tly-pay-choice__option">
+                    <input v-model="siteMode" type="radio" class="tly-pay-choice__input" name="tly-pay-site-mode" :value="site">
+                    <span class="tly-pay-choice__card">
+                        <span class="tly-pay-choice__title">{{ $t(`tly-pay.advanced.${site}.label`) }}</span>
+                        <span class="tly-pay-choice__text">{{ $t(`tly-pay.advanced.${site}.text`) }}</span>
+                        <span class="tly-pay-choice__check" aria-hidden="true"></span>
+                    </span>
+                </label>
+            </fieldset>
+            <mt-button variant="secondary" :disabled="busy" @click="$emit('save-site', siteMode)">
+                {{ $t('tly-pay.advanced.save') }}
+            </mt-button>
+        </div>
+        <div v-if="status.connected" id="tly-pay-disconnect" class="tly-pay-advanced__disconnect">
+            <h2 class="tly-pay-panel__title">{{ $t('tly-pay.disconnect.title') }}</h2>
+            <p>{{ $t('tly-pay.disconnect.text') }}</p>
+            <mt-checkbox :checked="confirmed" :label="$t('tly-pay.disconnect.confirm')" @update:checked="confirmed = $event" />
+            <mt-button variant="critical" :disabled="busy || !confirmed" @click="$emit('disconnect', confirmed)">
+                {{ $t('tly-pay.disconnect.button') }}
+            </mt-button>
+        </div>
+    </details>
+</div>
+{% endblock %}

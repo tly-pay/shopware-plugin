@@ -1,0 +1,25 @@
+{% sw_extends '@Storefront/storefront/component/payment/payment-method.html.twig' %}
+
+{# The title is the native name of the payment method; the plugin adds the selected coin icons and, when the merchant shows them, the coin names of the selected method. #}
+{% block component_payment_method_name %}
+    {{ parent() }}
+    {% set tlyPay = page.extensions.tlyPay ?? null %}
+    {% if tlyPay and payment.handlerIdentifier == 'TlyPay\\Payment\\TlyPaymentHandler' %}
+        {% if tlyPay.icons is not empty %}
+            <span class="tly-pay-asset-icons">
+                {% for icon in tlyPay.icons %}
+                    <img src="{{ asset('bundles/tlypay/' ~ icon.file, 'asset') }}" alt="{{ icon.label }}" width="24" height="24" loading="lazy">
+                {% endfor %}
+            </span>
+        {% endif %}
+        {% if tlyPay.coinNames and payment.id is same as(selectedPaymentMethodId) %}
+            <p class="mb-0 tly-pay-asset-text">
+                {% if tlyPay.coinLabels is empty %}
+                    {{ 'tlyPay.checkout.payWithDefault'|trans }}
+                {% else %}
+                    {{ 'tlyPay.checkout.payWith'|trans({'%assets%': tlyPay.coinLabels|join(', ', ' ' ~ 'tlyPay.checkout.and'|trans ~ ' ')}) }}
+                {% endif %}
+            </p>
+        {% endif %}
+    {% endif %}
+{% endblock %}

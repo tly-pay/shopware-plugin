@@ -1,0 +1,18 @@
+{
+  "tlyPay": {
+    "checkout": {
+      "payWith": "Pay with %assets%.",
+      "payWithDefault": "Pay with supported crypto assets through TLY Pay Checkout.",
+      "and": "and",
+      "partially_paid": "Your payment was partial. Do not send the rest to the same address. Contact the store for help.",
+      "expired": "This payment expired. Return to your order to check your payment options.",
+      "cancelled": "This payment was cancelled. Return to your order to check your payment options.",
+      "review_required": "Your payment needs review. Contact the store before sending more funds.",
+      "closed": "Payment window closed. Your order is saved; select Continue payment to finish paying.",
+      "continue": "Continue payment"
+    },
+    "connect": {
+      "expired": "This TLY Pay connection request expired. Return to the Shopware Administration and connect again."
+    }
+  }
+}

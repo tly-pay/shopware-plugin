@@ -1,0 +1,227 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+
+        <service id="TlyPay\Core\Content\Payment\PaymentDefinition">
+            <tag name="shopware.entity.definition"/>
+        </service>
+        <service id="TlyPay\Core\Content\Event\EventDefinition">
+            <tag name="shopware.entity.definition"/>
+        </service>
+        <service id="TlyPay\Site">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument>%tly_pay.release.api_origin%</argument>
+            <argument>%tly_pay.release.console_origin%</argument>
+            <argument>%tly_pay.release.widget_origin%</argument>
+            <argument>%tly_pay.release.test_api_origin%</argument>
+            <argument>%tly_pay.release.test_console_origin%</argument>
+            <argument>%tly_pay.release.test_widget_origin%</argument>
+        </service>
+        <service id="TlyPay\Connection\SalesChannelScope">
+            <argument type="service" id="sales_channel.repository"/>
+        </service>
+        <service id="TlyPay\Connection\SecretBox">
+            <factory class="TlyPay\Connection\SecretBox" method="fromKernelSecret"/>
+            <argument>%kernel.secret%</argument>
+        </service>
+        <service id="TlyPay\Connection\StoreBindingRepository">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="system_config.repository"/>
+            <argument type="service" id="TlyPay\Connection\SecretBox"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="TlyPay\Site"/>
+        </service>
+        <service id="TlyPay\Connection\ConnectionService">
+            <argument type="service" id="TlyPay\Connection\SalesChannelScope"/>
+            <argument type="service" id="TlyPay\Connection\StoreBindingRepository"/>
+            <argument type="service" id="Symfony\Contracts\HttpClient\HttpClientInterface"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="TlyPay\Site"/>
+            <argument>%tly_pay.release.api_timeout_secs%</argument>
+            <argument>%tly_pay.release.api_max_response_bytes%</argument>
+            <argument>%tly_pay.release.payment_recovery_delay_secs%</argument>
+        </service>
+        <service id="TlyPay\Connection\ConnectFlow">
+            <argument type="service" id="TlyPay\Connection\SalesChannelScope"/>
+            <argument type="service" id="TlyPay\Connection\StoreBindingRepository"/>
+            <argument type="service" id="TlyPay\Connection\ConnectionService"/>
+            <argument type="service" id="TlyPay\Site"/>
+            <argument>%tly_pay.release.connection_ttl_secs%</argument>
+        </service>
+        <service id="TlyPay\Payment\CheckoutSettings">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+        </service>
+        <service id="TlyPay\Payment\PaymentIntentRepository">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+        <service id="TlyPay\Connection\ClientRef">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+        <service id="TlyPay\Payment\PaymentCreationService">
+            <argument type="service" id="TlyPay\Payment\PaymentIntentRepository"/>
+            <argument type="service" id="TlyPay\Connection\ClientRef"/>
+            <argument type="service" id="logger"/>
+        </service>
+        <service id="TlyPay\Payment\PaymentRecovery">
+            <argument type="service" id="TlyPay\Payment\PaymentIntentRepository"/>
+            <argument type="service" id="TlyPay\Connection\StoreBindingRepository"/>
+            <argument type="service" id="TlyPay\Payment\PaymentCreationService"/>
+            <argument type="service" id="Symfony\Contracts\HttpClient\HttpClientInterface"/>
+            <argument>%tly_pay.release.api_timeout_secs%</argument>
+            <argument>%tly_pay.release.api_max_response_bytes%</argument>
+            <argument>%tly_pay.release.recovery_batch_size%</argument>
+            <argument>%tly_pay.release.payment_recovery_delay_secs%</argument>
+        </service>
+        <service id="TlyPay\Payment\PaymentStateSynchronizer">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionStateHandler"/>
+        </service>
+        <service id="TlyPay\Payment\LaunchTokenRepository">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument>%tly_pay.release.launch_ttl_secs%</argument>
+        </service>
+        <service id="TlyPay\Webhook\EventInbox">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="TlyPay\Payment\PaymentIntentRepository"/>
+            <argument type="service" id="TlyPay\Connection\ClientRef"/>
+            <argument type="service" id="logger"/>
+        </service>
+        <service id="TlyPay\Webhook\ConnectionCheck">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument>%kernel.shopware_version%</argument>
+        </service>
+        <service id="TlyPay\Webhook\WebhookIntakeService">
+            <argument type="service" id="TlyPay\Connection\StoreBindingRepository"/>
+            <argument type="service" id="TlyPay\Connection\SalesChannelScope"/>
+            <argument type="service" id="TlyPay\Webhook\EventInbox"/>
+            <argument type="service" id="TlyPay\Payment\PaymentRecovery"/>
+            <argument type="service" id="TlyPay\Webhook\ConnectionCheck"/>
+            <argument>%tly_pay.release.webhook_tolerance_secs%</argument>
+        </service>
+        <service id="TlyPay\Webhook\PaymentAuthorityService">
+            <argument type="service" id="TlyPay\Connection\StoreBindingRepository"/>
+            <argument type="service" id="TlyPay\Connection\SalesChannelScope"/>
+            <argument type="service" id="Symfony\Contracts\HttpClient\HttpClientInterface"/>
+            <argument>%tly_pay.release.api_timeout_secs%</argument>
+            <argument>%tly_pay.release.api_max_response_bytes%</argument>
+        </service>
+        <service id="TlyPay\Webhook\EventReconcileHandler">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="TlyPay\Payment\PaymentIntentRepository"/>
+            <argument type="service_closure" id="TlyPay\Webhook\PaymentAuthorityService"/>
+            <argument type="service" id="TlyPay\Payment\PaymentStateSynchronizer"/>
+            <tag name="messenger.message_handler"/>
+        </service>
+        <service id="TlyPay\Webhook\EventRecoveryTask">
+            <tag name="shopware.scheduled.task"/>
+        </service>
+        <service id="TlyPay\Webhook\EventRecovery">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Symfony\Component\Messenger\MessageBusInterface"/>
+            <argument>%tly_pay.release.recovery_batch_size%</argument>
+            <argument>%tly_pay.release.recovery_retry_secs%</argument>
+            <argument>%tly_pay.release.recovery_max_attempts%</argument>
+        </service>
+        <service id="TlyPay\Webhook\EventRecoveryTaskHandler">
+            <argument type="service" id="scheduled_task.repository"/>
+            <argument type="service" id="logger"/>
+            <argument type="service_closure" id="TlyPay\Webhook\EventRecovery"/>
+            <argument type="service_closure" id="TlyPay\Payment\PaymentRecovery"/>
+            <argument type="service_closure" id="TlyPay\Connection\ConnectionService"/>
+            <call method="setPaymentPoller">
+                <argument type="service_closure" id="TlyPay\Payment\OrderCancelledHandler"/>
+                <argument>%tly_pay.release.recovery_batch_size%</argument>
+            </call>
+            <tag name="messenger.message_handler"/>
+        </service>
+        <service id="TlyPay\Payment\PaymentPreparationService">
+            <argument type="service" id="order_transaction.repository"/>
+            <argument type="service" id="TlyPay\Connection\SalesChannelScope"/>
+            <argument type="service" id="TlyPay\Connection\StoreBindingRepository"/>
+            <argument type="service" id="TlyPay\Payment\PaymentCreationService"/>
+            <argument type="service" id="TlyPay\Payment\PaymentIntentRepository"/>
+            <argument type="service" id="TlyPay\Payment\CheckoutSettings"/>
+            <argument type="service" id="Symfony\Contracts\HttpClient\HttpClientInterface"/>
+            <argument>%tly_pay.release.api_timeout_secs%</argument>
+            <argument>%tly_pay.release.api_max_response_bytes%</argument>
+        </service>
+        <service id="TlyPay\Payment\TlyPaymentHandler">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service_closure" id="TlyPay\Payment\PaymentPreparationService"/>
+            <argument type="service" id="TlyPay\Payment\PaymentIntentRepository"/>
+            <argument type="service" id="TlyPay\Connection\SalesChannelScope"/>
+            <argument type="service_closure" id="TlyPay\Webhook\PaymentAuthorityService"/>
+            <argument type="service" id="TlyPay\Payment\PaymentStateSynchronizer"/>
+            <argument type="service_closure" id="TlyPay\Payment\LaunchTokenRepository"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="TlyPay\Site"/>
+            <tag name="shopware.payment.method"/>
+        </service>
+        <service id="TlyPay\Checkout\PaymentMethodRouteDecorator"
+                 decorates="Shopware\Core\Checkout\Payment\SalesChannel\PaymentMethodRoute">
+            <argument type="service" id=".inner"/>
+            <argument type="service_closure" id="TlyPay\Connection\ConnectionService"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="TlyPay\Payment\PaymentIntentRepository"/>
+        </service>
+        <service id="TlyPay\Checkout\CheckoutPageSubscriber">
+            <argument type="service_closure" id="TlyPay\Connection\StoreBindingRepository"/>
+            <argument type="service" id="TlyPay\Payment\CheckoutSettings"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="TlyPay\Site"/>
+            <argument>%tly_pay.release.widget_action_timeout_secs%</argument>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+        <service id="TlyPay\Admin\OrdersView">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="TlyPay\Payment\PaymentIntentRepository"/>
+            <argument type="service_closure" id="TlyPay\Webhook\PaymentAuthorityService"/>
+            <argument type="service" id="TlyPay\Payment\PaymentStateSynchronizer"/>
+        </service>
+        <service id="TlyPay\Payment\OrderCancelledSubscriber">
+            <argument type="service" id="TlyPay\Payment\PaymentIntentRepository"/>
+            <argument type="service" id="Symfony\Component\Messenger\MessageBusInterface"/>
+            <argument type="service" id="logger"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+        <service id="TlyPay\Payment\OrderCancelledHandler">
+            <argument type="service" id="TlyPay\Payment\PaymentIntentRepository"/>
+            <argument type="service_closure" id="TlyPay\Connection\StoreBindingRepository"/>
+            <argument type="service" id="TlyPay\Admin\OrdersView"/>
+            <argument type="service" id="Symfony\Contracts\HttpClient\HttpClientInterface"/>
+            <argument type="service" id="logger"/>
+            <argument>%tly_pay.release.api_timeout_secs%</argument>
+            <argument>%tly_pay.release.api_max_response_bytes%</argument>
+            <tag name="messenger.message_handler"/>
+        </service>
+        <service id="TlyPay\Controller\ConnectionController" public="true">
+            <argument type="service" id="TlyPay\Connection\ConnectFlow"/>
+            <argument type="service" id="TlyPay\Connection\ConnectionService"/>
+            <argument type="service" id="TlyPay\Payment\CheckoutSettings"/>
+            <argument type="service" id="router"/>
+            <argument type="service" id="TlyPay\Site"/>
+        </service>
+        <service id="TlyPay\Controller\ConnectReturnController" public="true">
+            <argument type="service" id="TlyPay\Connection\ConnectFlow"/>
+            <argument type="service" id="translator"/>
+            <argument type="service" id="router"/>
+        </service>
+        <service id="TlyPay\Controller\OrdersController" public="true">
+            <argument type="service" id="TlyPay\Admin\OrdersView"/>
+        </service>
+        <service id="TlyPay\Controller\WebhookController" public="true">
+            <argument type="service" id="TlyPay\Webhook\WebhookIntakeService"/>
+            <argument type="service" id="Symfony\Component\Messenger\MessageBusInterface"/>
+            <argument type="service" id="logger"/>
+        </service>
+        <service id="TlyPay\Controller\CheckoutHandoffController" public="true">
+            <argument type="service" id="TlyPay\Payment\LaunchTokenRepository"/>
+            <argument type="service" id="TlyPay\Site"/>
+        </service>
+
+    </services>
+</container>

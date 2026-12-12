@@ -1,0 +1,75 @@
+{% block tly_pay_orders %}
+<div class="tly-pay-orders-view">
+    <sw-loader v-if="loading && !list" />
+    <mt-banner v-else-if="failed" variant="critical">{{ $t('tly-pay.orders.readFailed') }}</mt-banner>
+    <!-- The empty state only explains: until the Sales Channel is connected the page header holds the one Connect TLY Pay. -->
+    <section v-else-if="empty" class="tly-pay-panel tly-pay-empty">
+        <h2 class="tly-pay-panel__title">{{ $t('tly-pay.orders.emptyTitle') }}</h2>
+        <p>{{ $t('tly-pay.orders.emptyText') }}</p>
+    </section>
+    <template v-else-if="list">
+        <ul class="tly-pay-filters">
+            <li v-for="key in filters" :key="key">
+                <button type="button" :class="{ 'is-current': key === filter }" :aria-current="key === filter ? 'page' : null" @click="setFilter(key)">
+                    {{ $t(`tly-pay.orders.filter.${key}`) }} ({{ list.counts[key] }})
+                </button>
+            </li>
+        </ul>
+        <div class="tly-pay-orders-scroll">
+        <table class="tly-pay-orders">
+            <thead>
+                <tr>
+                    <th scope="col">{{ $t('tly-pay.orders.column.order') }}</th>
+                    <th scope="col">{{ $t('tly-pay.orders.column.status') }}</th>
+                    <th scope="col">{{ $t('tly-pay.orders.column.amount') }}</th>
+                    <th scope="col">{{ $t('tly-pay.orders.column.checkout') }}</th>
+                    <th scope="col">{{ $t('tly-pay.orders.column.payment') }}</th>
+                    <th scope="col">{{ $t('tly-pay.orders.column.updated') }}</th>
+                    <th scope="col"><span class="sw-sr-only">{{ $t('tly-pay.orders.column.actions') }}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-if="list.rows.length === 0">
+                    <td colspan="7">{{ $t('tly-pay.orders.noMatch') }}</td>
+                </tr>
+                <tr v-for="row in list.rows" :key="row.transaction_id">
+                    <td>
+                        <router-link :to="{ name: 'sw.order.detail', params: { id: row.order_id } }">
+                            <strong>#{{ row.order_number }}</strong>
+                        </router-link>
+                    </td>
+                    <td>
+                        <span :class="['tly-pay-status', `tly-pay-status--${kind(row.status)}`]">
+                            <span class="tly-pay-status__dot" aria-hidden="true"></span>
+                            {{ $t(`tly-pay.paymentStatus.${row.status}`) }}
+                        </span>
+                    </td>
+                    <td>{{ row.amount }} {{ row.currency }}</td>
+                    <td>{{ $t(`tly-pay.orders.${row.checkout_mode}`) }}</td>
+                    <td>
+                        <template v-if="!row.payment_id">&mdash;</template>
+                        <a v-else-if="paymentLink(row.payment_id)" :href="paymentLink(row.payment_id)" target="_blank" rel="noopener noreferrer"><code>{{ row.payment_id }}</code></a>
+                        <code v-else>{{ row.payment_id }}</code>
+                    </td>
+                    <td>{{ time(row.updated_at) }}</td>
+                    <td class="tly-pay-orders__actions">
+                        <mt-button size="small" variant="secondary" @click="$emit('open', row.transaction_id)">
+                            {{ $t('tly-pay.orders.details') }}
+                        </mt-button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <sw-pagination
+            v-if="list.total > list.limit"
+            :page="list.page"
+            :limit="list.limit"
+            :total="list.total"
+            :steps="[list.limit]"
+            :total-visible="7"
+            @page-change="paginate"
+        />
+    </template>
+</div>
+{% endblock %}

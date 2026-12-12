@@ -1,0 +1,18 @@
+{
+  "tlyPay": {
+    "checkout": {
+      "payWith": "Mit %assets% bezahlen.",
+      "payWithDefault": "Mit unterstützten Kryptowährungen über TLY Pay Checkout bezahlen.",
+      "and": "und",
+      "partially_paid": "Ihre Zahlung war unvollständig. Senden Sie den Restbetrag nicht an dieselbe Adresse. Bitte kontaktieren Sie den Händler.",
+      "expired": "Diese Zahlung ist abgelaufen. Prüfen Sie die Zahlungsoptionen in Ihrer Bestellung.",
+      "cancelled": "Diese Zahlung wurde storniert. Prüfen Sie die Zahlungsoptionen in Ihrer Bestellung.",
+      "review_required": "Ihre Zahlung muss geprüft werden. Kontaktieren Sie den Händler, bevor Sie erneut zahlen.",
+      "closed": "Zahlungsfenster geschlossen. Ihre Bestellung ist gespeichert; wählen Sie Zahlung fortsetzen, um die Zahlung abzuschließen.",
+      "continue": "Zahlung fortsetzen"
+    },
+    "connect": {
+      "expired": "Diese TLY Pay Verbindungsanfrage ist abgelaufen. Kehren Sie zur Shopware Administration zurück und verbinden Sie erneut."
+    }
+  }
+}

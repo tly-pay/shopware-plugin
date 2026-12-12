@@ -1,0 +1,231 @@
+{
+  "tly-pay": {
+    "general": {
+      "title": "TLY Pay",
+      "description": "Kryptozahlungen im Checkout annehmen",
+      "heroTitle": "TLY Pay für Shopware",
+      "heroSubtitle": "Kryptozahlungen im Checkout annehmen. Bestellungen werden automatisch aktualisiert, sobald eine Zahlung bestätigt ist.",
+      "openAccount": "TLY Pay Konto öffnen",
+      "salesChannel": "Verkaufskanal",
+      "noSalesChannel": "Legen Sie einen Storefront-Verkaufskanal mit Domain an, um TLY Pay zu verbinden.",
+      "tabOrders": "Bestellungen",
+      "tabSettings": "Einstellungen",
+      "popupClose": "Sie können dieses Fenster schließen."
+    },
+    "status": {
+      "off": "Nicht verbunden",
+      "ok": "Verbunden",
+      "pending": "Wallet-Einrichtung erforderlich",
+      "warn": "Aktion erforderlich"
+    },
+    "connection": {
+      "heading": {
+        "off": "TLY Pay Konto verbinden",
+        "ok": "Ihr Shop ist verbunden",
+        "pending": "Wallet-Einrichtung in TLY Pay abschließen",
+        "warn": "TLY Pay ist im Checkout nicht verfügbar"
+      },
+      "text": {
+        "off": "Autorisieren Sie diesen Verkaufskanal in TLY Pay. Das Plugin empfängt und speichert die Konfiguration sicher für Sie.",
+        "ok": "Die Zahlungszugangsdaten sind gültig. Schließen Sie eine Zahlung ab und prüfen Sie, ob die Bestellung aktualisiert wird, um die Zustellung der Benachrichtigungen zu bestätigen.",
+        "warn": "Kunden können Krypto-Zahlung erst wählen, wenn dies behoben ist. Folgen Sie der Meldung oben und laden Sie die Seite neu. Besteht das Problem weiter, verbinden Sie TLY Pay erneut."
+      },
+      "walletText": "Ihr Shop ist verbunden. Schließen Sie die Wallet-Einrichtung in TLY Pay ab, um Zahlungen anzunehmen; bis dahin ist Krypto-Zahlung im Checkout ausgeblendet.",
+      "walletRecheck": "Diese Seite prüft bei jedem Öffnen erneut, und das Plugin prüft auch automatisch. Sobald das Wallet bereit ist, ist keine erneute Verbindung nötig.",
+      "step1": "Ein TLY Pay Fenster öffnet sich. Melden Sie sich an; blockiert Ihr Browser das Fenster, geht es in diesem Tab weiter.",
+      "step2": "Prüfen Sie die Shop-Website und die Zahlungsberechtigungen und bestätigen Sie die Verbindung.",
+      "step3": "Diese Seite aktualisiert sich automatisch. Das Plugin prüft Ihren Store und richtet die Zahlungsbenachrichtigungen ein.",
+      "requirements": "Die Storefront-Domain braucht öffentliches HTTPS und dieselbe Währung wie Ihre TLY Pay Zahlungskonfiguration.",
+      "paymentMethodHint": "Kunden sehen Krypto-Zahlung, sobald sie diesem Verkaufskanal zugewiesen ist (Verkaufskanäle > Zahlung und Versand) und die Verbindung bereit ist.",
+      "domain": "Storefront-Domain",
+      "connect": "TLY Pay verbinden",
+      "reconnect": "TLY Pay erneut verbinden",
+      "popupOpen": "Schließen Sie die Verbindung im TLY Pay Fenster ab.",
+      "refresh": "Status aktualisieren",
+      "unverified": "TLY Pay konnte gerade nicht geprüft werden; der Checkout bleibt verfügbar und die nächste Prüfung läuft automatisch.",
+      "retry": "Verbindungsprüfung wiederholen"
+    },
+    "checkout": {
+      "title": "Checkout",
+      "text": "Wählen Sie, wo Kunden bezahlen. Die gehostete Seite wird auch verwendet, wenn sich das Zahlungsfenster nicht öffnen lässt.",
+      "legend": "Checkout-Modus",
+      "embedded": {
+        "label": "Eingebetteter Checkout",
+        "text": "Das Zahlungsfenster öffnet sich auf Ihrer Checkout-Seite; Kunden bleiben in Ihrem Shop."
+      },
+      "hosted": {
+        "label": "Gehostete Zahlungsseite",
+        "text": "Kunden werden zur TLY Pay Zahlungsseite geleitet und kehren nach der Zahlung in Ihren Shop zurück."
+      }
+    },
+    "appearance": {
+      "title": "Checkout-Darstellung",
+      "text": "Wählen Sie die Symbole der Kryptowährungen, die Kunden im Checkout neben Krypto-Zahlung sehen.",
+      "empty": "Verbinden Sie TLY Pay, um Checkout-Symbole auszuwählen.",
+      "preview": "Vorschau",
+      "previewHint": "Standard-Darstellung der Storefront",
+      "iconsLegend": "Checkout-Symbole",
+      "group": {
+        "accepted": "Von Ihrem TLY Pay Store akzeptiert",
+        "other": "In Ihrem Store noch nicht aktiviert"
+      },
+      "usdtTitle": "USDT (auch USDT0)",
+      "noteOne": "{coins} ist in Ihrem TLY Pay Store noch nicht aktiviert. Kunden sehen das Symbol, können damit aber nicht bezahlen.",
+      "noteMany": "{coins} sind in Ihrem TLY Pay Store noch nicht aktiviert. Kunden sehen die Symbole, können damit aber nicht bezahlen.",
+      "enable": "In TLY Pay aktivieren",
+      "none": "Keine Symbole ausgewählt. Der Checkout zeigt den Titel ohne Symbole.",
+      "customize": "Text anpassen",
+      "namesShown": "Namen der Kryptowährungen sichtbar",
+      "namesHidden": "Namen der Kryptowährungen ausgeblendet",
+      "titleLabel": "Titel",
+      "titleDefault": "Krypto-Zahlung",
+      "titleEdit": "In Zahlungsarten bearbeiten",
+      "titleHelp": "Der Titel ist der Name dieser Zahlungsart in Shopware. Ändern oder übersetzen Sie ihn unter Einstellungen > Zahlungsarten.",
+      "names": "Namen der Kryptowährungen unter dem Titel anzeigen",
+      "adds": "Ergänzt \"{sentence}\"",
+      "payWith": "Mit {coins} bezahlen.",
+      "payWithDefault": "Mit unterstützten Kryptowährungen über TLY Pay Checkout bezahlen.",
+      "and": "und",
+      "save": "Änderungen speichern",
+      "unsaved": "Ungespeicherte Änderungen",
+      "sync": "Mit TLY Pay Store abgleichen",
+      "syncing": "Abgleich läuft...",
+      "syncTitle": "Wählt genau die Kryptowährungen aus, die Ihr TLY Pay Store jetzt akzeptiert"
+    },
+    "advanced": {
+      "title": "Erweitert",
+      "note": "Ändern Sie dies nur, wenn Sie die Website betreuen.",
+      "legend": "Website",
+      "standard": {
+        "label": "Standard",
+        "text": "Die Standard-Website von TLY Pay."
+      },
+      "test": {
+        "label": "Test",
+        "text": "Die gemeinsame Test-Website."
+      },
+      "save": "Speichern"
+    },
+    "disconnect": {
+      "title": "TLY Pay trennen",
+      "text": "Entfernt die gespeicherten Zugangsdaten und die Kontobindung dieses Verkaufskanals, damit Sie ein anderes TLY Pay Konto verbinden können. Bestehende Bestellungen bleiben erhalten, Zahlungen der bisherigen Verbindung werden aber erst wieder aktualisiert, wenn dasselbe Konto erneut verbunden ist.",
+      "confirm": "Mir ist bewusst, dass neue Zahlungen bis zur erneuten Verbindung dieses Verkaufskanals nicht möglich sind.",
+      "button": "Trennen"
+    },
+    "orders": {
+      "emptyTitle": "Noch keine TLY Pay Bestellungen",
+      "emptyText": "Bestellungen erscheinen hier, sobald ein Kunde im Checkout Krypto-Zahlung wählt, mit Status und Betrag der verknüpften Zahlung.",
+      "readFailed": "Die TLY Pay Bestelldaten konnten nicht gelesen werden. Laden Sie die Seite neu.",
+      "noMatch": "Keine Bestellungen für diesen Filter.",
+      "filter": {
+        "all": "Alle",
+        "open": "Offen",
+        "paid": "Bezahlt",
+        "attention": "Aktion erforderlich",
+        "closed": "Geschlossen",
+        "creating": "Wird erstellt"
+      },
+      "column": {
+        "order": "Bestellung",
+        "status": "Status",
+        "amount": "Betrag",
+        "checkout": "Checkout",
+        "payment": "Zahlungs-ID",
+        "updated": "Aktualisiert",
+        "actions": "Aktionen"
+      },
+      "details": "Details",
+      "embedded": "Eingebettet",
+      "hosted": "Gehostet"
+    },
+    "detail": {
+      "back": "Alle TLY Pay Bestellungen",
+      "notFound": "Mit dieser Bestellung ist keine TLY Pay Zahlung verknüpft.",
+      "orderTitle": "Bestellung #{number}",
+      "transactionState": "Zahlungsstatus in Shopware",
+      "orderRef": "An TLY Pay gesendete Bestellreferenz",
+      "checkoutOrigin": "Checkout-Origin",
+      "openOrder": "Bestellung öffnen",
+      "paymentTitle": "TLY Pay Zahlung",
+      "creationRejected": "TLY Pay hat die Zahlungsanfrage abgelehnt ({code}). Der Kunde kann die Bestellung über die Bestellseite erneut bezahlen.",
+      "creating": "Die Zahlung wird erstellt. Das Plugin wiederholt automatisch, bis TLY Pay sie bestätigt.",
+      "localStatus": "Status in diesem Shop",
+      "version": "Version {version}",
+      "clientRef": "Client-Ref",
+      "settlement": "Abrechnung",
+      "openInTly": "In TLY Pay öffnen",
+      "transfersHint": "Überweisungen und Auszahlungen werden in TLY Pay angezeigt.",
+      "liveTitle": "Aktueller Status in TLY Pay",
+      "activated": "Aktiviert",
+      "expires": "Läuft ab",
+      "stale": "TLY Pay meldet einen Status, den dieser Shop noch nicht übernommen hat. Mit Abgleichen wird er jetzt übernommen.",
+      "reconcile": "Abgleichen",
+      "unavailable": "TLY Pay war nicht erreichbar. Oben steht der zuletzt übernommene Status; laden Sie die Seite neu, um es erneut zu versuchen.",
+      "historyTitle": "Statusverlauf",
+      "historyEmpty": "Noch keine Benachrichtigungen empfangen."
+    },
+    "paymentStatus": {
+      "open": "Offen",
+      "paid": "Bezahlt",
+      "partially_paid": "Teilweise bezahlt",
+      "overpaid": "Überbezahlt",
+      "review_required": "Prüfung erforderlich",
+      "expired": "Abgelaufen",
+      "cancelled": "Storniert",
+      "creating": "Wird erstellt",
+      "failed": "Erstellung fehlgeschlagen"
+    },
+    "dashboard": {
+      "title": "Mit TLY Pay Kryptozahlungen annehmen.",
+      "text": "Verbinden Sie Ihr TLY Pay Konto, um die Einrichtung dieses Shops abzuschließen. Zahlungszugangsdaten und Webhook werden nach Ihrer Autorisierung automatisch eingerichtet.",
+      "attention": "TLY Pay ist im Checkout derzeit nicht verfügbar. Öffnen Sie TLY Pay, um den Grund zu sehen.",
+      "open": "TLY Pay öffnen"
+    },
+    "result": {
+      "platform_store_inactive": "Aktivieren Sie Ihren Store in TLY Pay und verbinden Sie erneut.",
+      "platform_currency_mismatch": "Verwenden Sie in dieser Verkaufskanal-Domain und in Ihrem TLY Pay Store dieselbe Fiat-Währung und verbinden Sie erneut.",
+      "platform_webhook_mismatch": "Öffnen Sie in TLY Pay Integrationen > Webhooks und aktivieren Sie den Benachrichtigungs-Endpunkt dieses Shops. Verbinden Sie danach TLY Pay erneut.",
+      "store_unavailable": "Verbinden Sie den Store, der diese Zahlung erstellt hat, erneut, um die Aktualisierung fortzusetzen.",
+      "connection_unavailable": "Die Verbindung ist nicht verfügbar. Installieren Sie die aktuelle TLY Pay Plugin-Version.",
+      "connection_expired": "Diese Verbindungsanfrage ist abgelaufen. Klicken Sie auf TLY Pay verbinden, um neu zu beginnen.",
+      "connection_cancelled": "Die Verbindung wurde abgebrochen. Ihre bestehende Konfiguration bleibt erhalten.",
+      "connection_invalid": "Die gespeicherte TLY Pay Verbindung kann nicht gelesen werden. Trennen Sie TLY Pay und verbinden Sie erneut.",
+      "saved": "TLY Pay wurde verbunden und geprüft.",
+      "disconnected": "TLY Pay wurde getrennt. Verbinden Sie ein Konto, um wieder Zahlungen anzunehmen.",
+      "disconnect_unconfirmed": "Bestätigen Sie vor dem Trennen, dass Ihnen die Folgen bewusst sind.",
+      "checkout_saved": "Checkout-Einstellungen gespeichert.",
+      "checkout_icons_synced": "Die Checkout-Symbole entsprechen jetzt den Kryptowährungen, die Ihr TLY Pay Store akzeptiert.",
+      "checkout_mode_invalid": "Wählen Sie einen gültigen Checkout-Modus.",
+      "reconcile_applied": "Der aktuelle TLY Pay Status wurde auf diese Bestellung angewendet.",
+      "reconcile_unavailable": "Diese Bestellung hat noch keine TLY Pay Zahlung zum Abgleichen.",
+      "reconcile_failed": "Der Abgleich ist fehlgeschlagen. Versuchen Sie es in einigen Minuten erneut.",
+      "api_key_required": "Autorisieren Sie die Verbindung erneut, um gültige Zahlungszugangsdaten zu erhalten.",
+      "invalid_api_key": "Die Zahlungszugangsdaten sind ungültig. Autorisieren Sie die Verbindung erneut.",
+      "unauthorized": "Die Zahlungszugangsdaten wurden abgelehnt. Verbinden Sie TLY Pay erneut, um diesen Verkaufskanal neu zu autorisieren.",
+      "forbidden": "Zahlungsberechtigungen fehlen. Verbinden Sie TLY Pay erneut und bestätigen Sie die angeforderten Berechtigungen.",
+      "store_inactive": "Ihr Store ist in TLY Pay inaktiv. Aktivieren Sie ihn in Ihrem Konto und laden Sie die Seite neu.",
+      "fiat_required": "Verwenden Sie in dieser Verkaufskanal-Domain und in Ihrem TLY Pay Store dieselbe Fiat-Währung und verbinden Sie erneut.",
+      "currency_mismatch": "Verwenden Sie in dieser Verkaufskanal-Domain und in Ihrem TLY Pay Store dieselbe Fiat-Währung und verbinden Sie erneut.",
+      "store_identity_mismatch": "Diese Autorisierung gehört zu einem anderen TLY Pay Store als dem, der mit diesem Verkaufskanal verbunden ist. Trennen Sie TLY Pay, bevor Sie einen anderen Store verbinden. Die bisherige Konfiguration bleibt erhalten.",
+      "sales_channel_invalid": "Wählen Sie eine Storefront-Verkaufskanal-Domain mit Währung und versuchen Sie es erneut.",
+      "invalid_webhook_endpoint_id": "TLY Pay hat eine ungültige Antwort gesendet. Die bisherige Konfiguration bleibt erhalten.",
+      "webhook_endpoint_mismatch": "Der Benachrichtigungs-Endpunkt dieses Shops wurde in TLY Pay nicht gefunden. Verbinden Sie TLY Pay erneut, um ihn wiederherzustellen.",
+      "webhook_secret_invalid": "Die Zugangsdaten der Zahlungsbenachrichtigungen haben sich geändert. Verbinden Sie TLY Pay erneut, um sie abzugleichen.",
+      "duplicate_webhook_secret": "TLY Pay hat eine ungültige Antwort gesendet. Die bisherige Konfiguration bleibt erhalten.",
+      "webhook_endpoint_inactive": "Zahlungsbenachrichtigungen sind pausiert. Aktualisieren Sie den Verbindungsstatus. Bleiben sie pausiert, verbinden Sie TLY Pay erneut.",
+      "invalid_webhook_binding": "TLY Pay hat eine ungültige Antwort gesendet. Die bisherige Konfiguration bleibt erhalten.",
+      "webhook_url_changed": "Die Storefront-Domain dieses Verkaufskanals hat sich nach dem Verbinden geändert. Verbinden Sie TLY Pay mit der aktuellen Domain erneut.",
+      "https_required": "TLY Pay muss Ihren Shop über öffentliches HTTPS erreichen, um Zahlungsbenachrichtigungen zu senden; lokale oder IP-Adressen wie http://127.0.0.1 können nicht verbunden werden. Geben Sie dem Verkaufskanal eine öffentliche https://-Domain und verbinden Sie erneut.",
+      "invalid_webhook_secret": "TLY Pay hat eine ungültige Antwort gesendet. Die bisherige Konfiguration bleibt erhalten.",
+      "invalid_store_context": "TLY Pay hat eine ungültige Antwort gesendet. Die bisherige Konfiguration bleibt erhalten.",
+      "invalid_webhook_response": "TLY Pay hat eine ungültige Antwort gesendet. Die bisherige Konfiguration bleibt erhalten.",
+      "unavailable": "TLY Pay ist vorübergehend nicht verfügbar. Ihre Zugangsdaten sind gespeichert. Laden Sie die Seite neu, um erneut zu prüfen.",
+      "upstream_unavailable": "Ihr Shopware Server konnte TLY Pay nicht erreichen. Prüfen Sie, ob die Firewall des Hostings ausgehendes HTTPS erlaubt und die Serverzertifikate aktuell sind, und versuchen Sie es erneut. Die bisherige Konfiguration bleibt erhalten.",
+      "invalid_response": "TLY Pay hat eine ungültige Antwort gesendet. Die bisherige Konfiguration bleibt erhalten.",
+      "persistence_failed": "Shopware konnte die Konfiguration nicht speichern. Versuchen Sie es erneut; die bisherige Konfiguration bleibt erhalten.",
+      "default": "TLY Pay konnte die Verbindung nicht prüfen. Laden Sie die Seite neu, um erneut zu prüfen. Besteht das Problem weiter, verbinden Sie TLY Pay erneut.",
+      "site_saved": "Website gespeichert. Verbinden Sie erneut.",
+      "site_invalid": "Wählen Sie Standard oder Test."
+    }
+  }
+}

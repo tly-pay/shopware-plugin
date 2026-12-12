@@ -1,0 +1,1018 @@
+/* TLY Pay Administration page: branded header, status pill, panels, choice cards and Orders. */
+$tly-pay-brand: #5989fe;
+$tly-pay-brand-strong: #4a78eb;
+$tly-pay-border: #dcdcde;
+$tly-pay-muted: #646970;
+$tly-pay-stage: #f6f7f8;
+
+.tly-pay-index {
+    .tly-pay-hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 24px;
+        margin: 0 0 24px;
+        padding: 24px;
+        border: 1px solid $tly-pay-border;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f5f8ff 0%, #fff 55%);
+    }
+
+    .tly-pay-hero__brand {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        min-width: 0;
+    }
+
+    .tly-pay-hero__mark {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 0 0 1px rgba(89, 137, 254, 0.18);
+
+        img {
+            width: 48px;
+            height: auto;
+        }
+    }
+
+    .tly-pay-hero__title {
+        margin: 0 0 4px;
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.25;
+    }
+
+    .tly-pay-hero__subtitle {
+        margin: 0;
+        color: #646970;
+    }
+
+    .tly-pay-hero__status {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .tly-pay-hero__account {
+        text-decoration: none;
+    }
+
+    .tly-pay-channel,
+    .tly-pay-feedback {
+        margin: 0 0 16px;
+    }
+
+    .tly-pay-feedback__actions {
+        margin-top: 8px;
+    }
+
+    .tly-pay-tabs {
+        margin: 0 0 16px;
+    }
+
+    .tly-pay-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .tly-pay-status__dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentcolor;
+    }
+
+    .tly-pay-status--ok { color: #0a7d4b; background: #e6f6ee; }
+    .tly-pay-status--pending { color: #9a5b00; background: #fff4e0; }
+    .tly-pay-status--warn { color: #b32d2e; background: #fcebeb; }
+    .tly-pay-status--off { color: #3c5bb5; background: #e9effe; }
+    .tly-pay-status--muted { color: #646970; background: #f0f0f1; }
+
+    .tly-pay-panels {
+        display: grid;
+        gap: 16px;
+    }
+
+    .tly-pay-panel {
+        padding: 24px;
+        border: 1px solid $tly-pay-border;
+        border-radius: 12px;
+        background: #fff;
+
+        p,
+        ol {
+            margin: 0 0 12px;
+        }
+
+        ol {
+            padding-left: 20px;
+        }
+    }
+
+    .tly-pay-panel__title {
+        margin: 0 0 8px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .tly-pay-panel__hint {
+        font-size: 12px;
+        color: #646970;
+    }
+
+    // Advanced panel: collapsed site switch and disconnect.
+    .tly-pay-panel.tly-pay-empty {
+        padding: 40px 24px;
+        text-align: center;
+
+        .tly-pay-panel__title {
+            margin-bottom: 4px;
+        }
+
+        p {
+            max-width: 520px;
+            margin: 0 auto;
+            color: #646970;
+        }
+    }
+
+    .tly-pay-panel.tly-pay-advanced {
+        padding: 0;
+    }
+
+    .tly-pay-advanced > summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 0;
+        padding: 24px;
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker,
+        &::marker {
+            display: none;
+            content: "";
+        }
+
+        .tly-pay-panel__title {
+            margin: 0;
+        }
+    }
+
+    .tly-pay-advanced__chevron {
+        flex: 0 0 auto;
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid #646970;
+        border-bottom: 2px solid #646970;
+        transform: translateY(-2px) rotate(45deg);
+    }
+
+    .tly-pay-advanced[open] > summary {
+        padding-bottom: 8px;
+
+        .tly-pay-advanced__chevron {
+            transform: translateY(2px) rotate(225deg);
+        }
+    }
+
+    .tly-pay-panel .tly-pay-advanced__note {
+        margin: 0 24px 16px;
+        color: #646970;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .tly-pay-advanced__body {
+        margin: 0 24px 24px;
+    }
+
+    .tly-pay-choice--sites {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+
+        .tly-pay-choice__option {
+            display: flex;
+            height: 100%;
+        }
+
+        .tly-pay-choice__card {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 100%;
+        }
+    }
+
+    .tly-pay-advanced__disconnect {
+        margin: 4px 24px 24px;
+        padding-top: 20px;
+        border-top: 1px solid #f0c7c7;
+
+        .tly-pay-panel__title {
+            color: #b32d2e;
+        }
+    }
+
+    .tly-pay-choice {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+        margin: 0 0 16px;
+        padding: 0;
+        border: 0;
+    }
+
+    .tly-pay-choice__option {
+        position: relative;
+        display: block;
+        margin: 0;
+    }
+
+    .tly-pay-choice__input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .tly-pay-choice__card {
+        position: relative;
+        display: block;
+        padding: 14px 44px 14px 16px;
+        border: 1px solid #c3c4c7;
+        border-radius: 10px;
+        background: #fff;
+        cursor: pointer;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tly-pay-choice__input:checked + .tly-pay-choice__card {
+        border-color: $tly-pay-brand;
+        background: #f5f8ff;
+        box-shadow: 0 0 0 1px $tly-pay-brand;
+    }
+
+    .tly-pay-choice__input:focus-visible + .tly-pay-choice__card {
+        box-shadow: 0 0 0 1px $tly-pay-brand, 0 0 0 4px rgba(89, 137, 254, 0.3);
+    }
+
+    // Checkout appearance: preview stage, coin tiles, note, text settings and actions.
+    .tly-pay-appearance {
+        container-type: inline-size;
+        margin: 8px 0 0;
+        padding: 20px 0 0;
+        border-top: 1px solid #f0f0f1;
+    }
+
+    .tly-pay-appearance__title {
+        margin: 0 0 4px;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .tly-pay-panel .tly-pay-appearance__desc {
+        margin: 0 0 18px;
+        color: $tly-pay-muted;
+    }
+
+    .tly-pay-appearance__body {
+        display: grid;
+        gap: 20px;
+    }
+
+    // Preview stage: the payment method row with the default Storefront look.
+    .tly-pay-appearance__stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 34px 20px 20px;
+        border-radius: 10px;
+        background-color: $tly-pay-stage;
+        background-image: radial-gradient(#e3e5e8 1px, transparent 1px);
+        background-size: 14px 14px;
+    }
+
+    .tly-pay-appearance__stage-label,
+    .tly-pay-appearance__stage-hint {
+        position: absolute;
+        top: 10px;
+        font-size: 11px;
+        color: $tly-pay-muted;
+    }
+
+    .tly-pay-appearance__stage-label {
+        left: 14px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    .tly-pay-appearance__stage-hint {
+        right: 14px;
+    }
+
+    .tly-pay-appearance__stage-inner {
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    // The row as Shopware's default Storefront theme renders a selected payment method.
+    .tly-pay-preview {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 16px;
+        border: 1px solid $tly-pay-border;
+        border-radius: 10px;
+        background: #fff;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #2b3136;
+    }
+
+    .tly-pay-preview__radio {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        margin-top: 2px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff 0 3.5px, #0042a0 4px);
+    }
+
+    .tly-pay-preview__label {
+        min-width: 0;
+    }
+
+    .tly-pay-preview__title {
+        font-weight: 700;
+    }
+
+    .tly-pay-preview__icons {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+        margin-left: 0.5rem;
+        vertical-align: middle;
+
+        img {
+            width: 1.5em;
+            height: 1.5em;
+            border-radius: 50%;
+        }
+    }
+
+    .tly-pay-panel .tly-pay-preview__names {
+        margin: 0;
+    }
+
+    // Coin tiles in two groups: accepted by the TLY Pay store, and not enabled there yet.
+    .tly-pay-appearance__picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px 36px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .tly-pay-panel .tly-pay-appearance__group-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 0 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #3c434a;
+    }
+
+    .tly-pay-appearance__dot {
+        flex: none;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #1a7f37;
+    }
+
+    .tly-pay-appearance__dot--off {
+        background: none;
+        box-shadow: inset 0 0 0 1.5px #c3c4c7;
+    }
+
+    .tly-pay-appearance__coins {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .tly-pay-coin {
+        position: relative;
+        display: block;
+        margin: 0;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .tly-pay-coin__input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        border: 0;
+    }
+
+    .tly-pay-coin__tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        box-sizing: border-box;
+        width: 72px;
+        height: 68px;
+        border: 1px solid $tly-pay-border;
+        border-radius: 10px;
+        background: #fff;
+        transition: border-color 0.12s, background 0.12s, box-shadow 0.12s, transform 0.08s;
+    }
+
+    .tly-pay-coin__icon {
+        display: block;
+        width: 26px;
+        height: 26px;
+    }
+
+    .tly-pay-coin__name {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        color: #3c434a;
+    }
+
+    .tly-pay-coin__check {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: $tly-pay-brand-strong;
+        box-shadow: 0 0 0 2px #fff;
+        transform: scale(0);
+        transition: transform 0.12s ease-out;
+
+        svg {
+            width: 10px;
+            height: 10px;
+        }
+    }
+
+    .tly-pay-coin:hover .tly-pay-coin__tile {
+        border-color: #8c8f94;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .tly-pay-coin:active .tly-pay-coin__tile {
+        transform: scale(0.97);
+    }
+
+    .tly-pay-coin__input:checked + .tly-pay-coin__tile {
+        border-color: $tly-pay-brand;
+        background: #f5f8ff;
+        box-shadow: inset 0 0 0 1px $tly-pay-brand;
+
+        .tly-pay-coin__name {
+            color: #1d2327;
+        }
+
+        .tly-pay-coin__check {
+            transform: none;
+        }
+    }
+
+    .tly-pay-coin__input:focus-visible + .tly-pay-coin__tile {
+        outline: 2px solid $tly-pay-brand-strong;
+        outline-offset: 2px;
+    }
+
+    // One contextual note, only when it matters.
+    .tly-pay-panel .tly-pay-appearance__note {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin: 16px 0 0;
+        padding: 9px 12px;
+        border-radius: 8px;
+
+        svg {
+            flex: none;
+            width: 15px;
+            height: 15px;
+            margin-top: 2px;
+        }
+    }
+
+    .tly-pay-panel .tly-pay-appearance__note--warn {
+        color: #9a5b00;
+        background: #fff4e0;
+    }
+
+    .tly-pay-appearance__enable {
+        font-weight: 600;
+        white-space: nowrap;
+        color: inherit;
+
+        &::after {
+            content: " \2197";
+        }
+    }
+
+    .tly-pay-panel .tly-pay-appearance__note--quiet {
+        color: $tly-pay-muted;
+        background: $tly-pay-stage;
+    }
+
+    // Text settings, collapsed by default; the summary shows the current values.
+    .tly-pay-appearance__text {
+        margin-top: 16px;
+        border: 1px solid $tly-pay-border;
+        border-radius: 10px;
+
+        > summary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            color: #3c434a;
+            cursor: pointer;
+            list-style: none;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+
+            &:hover {
+                background: $tly-pay-stage;
+            }
+
+            &:focus-visible {
+                outline: 2px solid $tly-pay-brand-strong;
+                outline-offset: 2px;
+            }
+        }
+
+        &[open] .tly-pay-appearance__chevron {
+            transform: rotate(90deg);
+        }
+
+        &[open] .tly-pay-appearance__values {
+            display: none;
+        }
+    }
+
+    .tly-pay-appearance__chevron {
+        flex: none;
+        width: 14px;
+        height: 14px;
+        color: $tly-pay-muted;
+        transition: transform 0.15s;
+    }
+
+    .tly-pay-appearance__text-label {
+        flex: none;
+    }
+
+    .tly-pay-appearance__values {
+        min-width: 0;
+        margin-left: auto;
+        overflow: hidden;
+        font-weight: 400;
+        color: $tly-pay-muted;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .tly-pay-appearance__values-names::before {
+        content: "\00b7";
+        margin: 0 0.4em;
+    }
+
+    .tly-pay-appearance__text-body {
+        display: grid;
+        gap: 16px;
+        padding: 6px 14px 16px 34px;
+    }
+
+    .tly-pay-appearance__field-label {
+        display: block;
+        margin: 0 0 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #3c434a;
+    }
+
+    .tly-pay-appearance__field-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+    }
+
+    .tly-pay-appearance__title-value {
+        font-weight: 600;
+        color: #1d2327;
+    }
+
+    .tly-pay-appearance__edit {
+        font-size: 12px;
+        color: $tly-pay-brand-strong;
+    }
+
+    .tly-pay-panel .tly-pay-appearance__meta {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: $tly-pay-muted;
+    }
+
+    .tly-pay-appearance__switch {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        cursor: pointer;
+
+        small {
+            display: block;
+            font-size: 12px;
+            color: $tly-pay-muted;
+        }
+    }
+
+    .tly-pay-appearance__switch-input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        border: 0;
+    }
+
+    .tly-pay-appearance__switch-track {
+        position: relative;
+        flex: none;
+        width: 34px;
+        height: 20px;
+        margin-top: 1px;
+        border-radius: 99px;
+        background: #c3c4c7;
+        transition: background 0.12s;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            transition: transform 0.12s;
+        }
+    }
+
+    .tly-pay-appearance__switch-input:checked + .tly-pay-appearance__switch-track {
+        background: $tly-pay-brand-strong;
+
+        &::after {
+            transform: translateX(14px);
+        }
+    }
+
+    .tly-pay-appearance__switch-input:focus-visible + .tly-pay-appearance__switch-track {
+        outline: 2px solid $tly-pay-brand-strong;
+        outline-offset: 2px;
+    }
+
+    // Actions: Save and its state on the left, the quiet Sync on the right.
+    .tly-pay-appearance__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+        margin-top: 18px;
+    }
+
+    .tly-pay-appearance__save {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+    }
+
+    .tly-pay-appearance__status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: $tly-pay-muted;
+
+        &:empty {
+            display: none;
+        }
+
+        &::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #dba617;
+        }
+    }
+
+    .tly-pay-appearance__sync {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        margin: 0 0 0 auto;
+        padding: 0 12px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: none;
+        font: inherit;
+        font-weight: 500;
+        color: $tly-pay-brand-strong;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            background: #e9effe;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $tly-pay-brand-strong;
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        &.is-busy svg {
+            animation: tly-pay-spin 0.7s linear infinite;
+        }
+    }
+
+    // Not connected, or no accepted coin yet.
+    .tly-pay-appearance__empty {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        border-radius: 10px;
+        color: $tly-pay-muted;
+        background: $tly-pay-stage;
+    }
+
+    .tly-pay-appearance__empty-icons {
+        display: inline-flex;
+        flex: none;
+
+        img {
+            width: 24px;
+            height: 24px;
+            margin-left: -6px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px $tly-pay-stage;
+            filter: grayscale(1);
+            opacity: 0.6;
+
+            &:first-child {
+                margin-left: 0;
+            }
+        }
+    }
+
+    // A narrow Administration column keeps the Sync action on the left.
+    @container (max-width: 700px) {
+        .tly-pay-appearance__sync {
+            margin-left: 0;
+        }
+    }
+
+    .tly-pay-choice__title {
+        display: block;
+        margin: 0 0 4px;
+        font-weight: 600;
+    }
+
+    .tly-pay-choice__text {
+        display: block;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #646970;
+    }
+
+    .tly-pay-choice__check {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        box-sizing: border-box;
+        width: 18px;
+        height: 18px;
+        border: 2px solid #c3c4c7;
+        border-radius: 50%;
+        background: #fff;
+    }
+
+    .tly-pay-choice__input:checked + .tly-pay-choice__card .tly-pay-choice__check {
+        border-color: $tly-pay-brand;
+        background: radial-gradient(circle, $tly-pay-brand 0 4px, transparent 5px);
+    }
+
+    .tly-pay-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin: 0 0 12px;
+        padding: 0;
+        list-style: none;
+
+        button {
+            padding: 0;
+            border: 0;
+            background: none;
+            color: $tly-pay-brand;
+            cursor: pointer;
+        }
+
+        .is-current {
+            font-weight: 600;
+            color: inherit;
+        }
+    }
+
+    // The table never widens the page: long Payment IDs break inside their cells, and anything still too
+    // wide scrolls inside the bordered box instead of the whole Administration page.
+    .tly-pay-orders-view,
+    .tly-pay-detail > * {
+        min-width: 0;
+    }
+
+    .tly-pay-orders-scroll {
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: auto;
+        border: 1px solid $tly-pay-border;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    .tly-pay-orders {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+        border: 0;
+
+        th {
+            white-space: nowrap;
+        }
+
+        th,
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f1;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        code {
+            padding: 2px 6px;
+            font-size: 12px;
+            background: #f0f0f1;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-all;
+        }
+    }
+
+    .tly-pay-orders__actions {
+        text-align: right;
+    }
+
+    .tly-pay-detail {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+        gap: 16px;
+    }
+
+    .tly-pay-detail__wide {
+        grid-column: 1 / -1;
+    }
+
+    .tly-pay-back {
+        margin: 0 0 16px;
+    }
+
+    .tly-pay-facts {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 8px 20px;
+        margin: 0 0 16px;
+
+        dt {
+            font-weight: 500;
+            color: #646970;
+        }
+
+        dd {
+            margin: 0;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        code {
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-all;
+        }
+    }
+
+    .tly-pay-facts__meta {
+        margin-left: 8px;
+        font-size: 12px;
+        color: #646970;
+    }
+
+    .tly-pay-timeline {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .tly-pay-timeline__item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        padding: 10px 0;
+        border-top: 1px solid #f0f0f1;
+
+        &:first-child {
+            border-top: 0;
+        }
+    }
+
+    .tly-pay-timeline__outcome {
+        font-size: 12px;
+        color: #646970;
+    }
+}
+
+@keyframes tly-pay-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

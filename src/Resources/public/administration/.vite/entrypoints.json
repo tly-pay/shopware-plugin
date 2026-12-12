@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/tlypay/administration/",
+  "entryPoints": {
+    "tly-pay": {
+      "css": [
+        "/bundles/tlypay/administration/css/tly-pay-F8215605.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/tlypay/administration/js/tly-pay-B2D12C2B.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.0.4",
+    7,
+    0,
+    4
+  ],
+  "viteServer": null
+}

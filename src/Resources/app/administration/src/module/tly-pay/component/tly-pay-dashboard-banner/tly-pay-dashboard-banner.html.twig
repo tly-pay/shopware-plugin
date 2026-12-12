@@ -1,0 +1,20 @@
+{% block tly_pay_dashboard_banner %}
+<section v-if="view === 'onboarding'" class="tly-pay-banner">
+    <span class="tly-pay-banner__mark"><img :src="markSrc" alt="" width="52" height="25"></span>
+    <div class="tly-pay-banner__body">
+        <h2 class="tly-pay-banner__title">{{ $t('tly-pay.dashboard.title') }}</h2>
+        <p class="tly-pay-banner__text">{{ $t('tly-pay.dashboard.text') }}</p>
+        <router-link class="sw-button sw-button--primary" :to="{ name: 'tly.pay.index' }">
+            {{ $t('tly-pay.connection.connect') }}
+        </router-link>
+    </div>
+</section>
+<mt-banner v-else-if="view === 'wallet'" class="tly-pay-banner-notice" variant="info">
+    {{ $t('tly-pay.connection.walletText') }}
+    <router-link :to="{ name: 'tly.pay.index' }">{{ $t('tly-pay.dashboard.open') }}</router-link>
+</mt-banner>
+<mt-banner v-else-if="view === 'attention'" class="tly-pay-banner-notice" variant="attention">
+    {{ $t('tly-pay.dashboard.attention') }}
+    <router-link :to="{ name: 'tly.pay.index' }">{{ $t('tly-pay.dashboard.open') }}</router-link>
+</mt-banner>
+{% endblock %}

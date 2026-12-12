@@ -1,0 +1,124 @@
+{% block tly_pay_index %}
+<sw-page class="tly-pay-index">
+    <template #smart-bar-header>
+        <h2>{{ $t('tly-pay.general.title') }}</h2>
+    </template>
+
+    <template #content>
+        <sw-card-view>
+            {% block tly_pay_index_hero %}
+            <header class="tly-pay-hero">
+                <div class="tly-pay-hero__brand">
+                    <span class="tly-pay-hero__mark"><img :src="markSrc" alt="" width="48" height="23"></span>
+                    <div>
+                        <h1 class="tly-pay-hero__title">{{ $t('tly-pay.general.heroTitle') }}</h1>
+                        <p class="tly-pay-hero__subtitle">{{ $t('tly-pay.general.heroSubtitle') }}</p>
+                    </div>
+                </div>
+                <div class="tly-pay-hero__status">
+                    <span :class="['tly-pay-status', `tly-pay-status--${state}`]">
+                        <span class="tly-pay-status__dot" aria-hidden="true"></span>
+                        {{ $t(`tly-pay.status.${state}`) }}
+                    </span>
+                    <mt-button
+                        v-if="status && !status.connected"
+                        variant="primary"
+                        :disabled="!canConnect"
+                        @click="connect"
+                    >{{ $t('tly-pay.connection.connect') }}</mt-button>
+                    <a
+                        v-else-if="consoleOrigin"
+                        class="sw-button tly-pay-hero__account"
+                        :href="consoleOrigin"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >{{ $t('tly-pay.general.openAccount') }}</a>
+                </div>
+            </header>
+            {% endblock %}
+
+            {% block tly_pay_index_channel %}
+            <div class="tly-pay-channel">
+                <sw-single-select
+                    v-if="salesChannelOptions.length > 0"
+                    :label="$t('tly-pay.general.salesChannel')"
+                    :options="salesChannelOptions"
+                    :value="salesChannelId"
+                    @update:value="onSalesChannel"
+                />
+                <mt-banner v-else variant="info">{{ $t('tly-pay.general.noSalesChannel') }}</mt-banner>
+            </div>
+            {% endblock %}
+
+            {% block tly_pay_index_feedback %}
+            <div role="status" aria-live="polite">
+                <mt-banner v-if="result" class="tly-pay-feedback" :variant="resultVariant" :closable="!popupDone" @close="showResult(null)">
+                    {{ resultText }}
+                    <template v-if="popupDone"><br>{{ $t('tly-pay.general.popupClose') }}</template>
+                    <div v-if="retryState" class="tly-pay-feedback__actions">
+                        <mt-button variant="secondary" size="small" :disabled="busy" @click="retry">
+                            {{ $t('tly-pay.connection.retry') }}
+                        </mt-button>
+                    </div>
+                </mt-banner>
+                <mt-banner v-else-if="status && status.unverified" class="tly-pay-feedback" variant="info">
+                    {{ $t('tly-pay.connection.unverified') }}
+                </mt-banner>
+                <mt-banner v-else-if="status && status.last_err && tab === 'settings'" class="tly-pay-feedback" variant="critical">
+                    {{ $t(resultKeyFor(status.last_err)) }}
+                </mt-banner>
+            </div>
+            {% endblock %}
+
+            {% block tly_pay_index_tabs %}
+            <sw-tabs v-if="salesChannelId" class="tly-pay-tabs" position-identifier="tly-pay-index" default-item="orders">
+                <template #default="{ active }">
+                    <sw-tabs-item name="orders" :active-tab="tab" @click="onTab('orders')">
+                        {{ $t('tly-pay.general.tabOrders') }}
+                    </sw-tabs-item>
+                    <sw-tabs-item name="settings" :active-tab="tab" @click="onTab('settings')">
+                        {{ $t('tly-pay.general.tabSettings') }}
+                    </sw-tabs-item>
+                </template>
+            </sw-tabs>
+            {% endblock %}
+
+            <sw-loader v-if="loading" />
+
+            {% block tly_pay_index_content %}
+            <template v-if="salesChannelId && status">
+                <tly-pay-order-detail
+                    v-if="tab === 'orders' && detailId"
+                    :transaction-id="detailId"
+                    :console-origin="consoleOrigin"
+                    @back="detailId = null"
+                    @result="showResult"
+                />
+                <tly-pay-orders
+                    v-else-if="tab === 'orders'"
+                    :key="salesChannelId"
+                    :sales-channel-id="salesChannelId"
+                    :console-origin="consoleOrigin"
+                    @open="detailId = $event"
+                />
+                <tly-pay-settings
+                    v-else
+                    v-model:domain-id="domainId"
+                    :status="status"
+                    :domain-options="domainOptions"
+                    :busy="busy"
+                    :popup-state="popupState"
+                    :payment-method="paymentMethod"
+                    @connect="connect"
+                    @refresh="refresh"
+                    @disconnect="disconnect"
+                    @save-checkout="saveCheckout"
+                    @sync-icons="syncIcons"
+                    @save-site="saveSite"
+                />
+            </template>
+            {% endblock %}
+        </sw-card-view>
+    </template>
+</sw-page>
+{% endblock %}

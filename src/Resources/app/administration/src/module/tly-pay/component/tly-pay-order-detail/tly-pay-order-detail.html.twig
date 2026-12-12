@@ -1,0 +1,113 @@
+{% block tly_pay_order_detail %}
+<div class="tly-pay-order-detail">
+    <p class="tly-pay-back">
+        <mt-button variant="secondary" size="small" @click="$emit('back')">&larr; {{ $t('tly-pay.detail.back') }}</mt-button>
+    </p>
+    <sw-loader v-if="loading && !detail" />
+    <mt-banner v-else-if="missing" variant="attention">{{ $t('tly-pay.detail.notFound') }}</mt-banner>
+    <div v-else-if="detail" class="tly-pay-detail">
+        <section class="tly-pay-panel">
+            <h2 class="tly-pay-panel__title">{{ $t('tly-pay.detail.orderTitle', { number: detail.order_number }) }}</h2>
+            <dl class="tly-pay-facts">
+                <template v-if="detail.transaction_state">
+                    <dt>{{ $t('tly-pay.detail.transactionState') }}</dt>
+                    <dd>{{ detail.transaction_state }}</dd>
+                </template>
+                <template v-if="detail.order_ref !== detail.order_number">
+                    <dt>{{ $t('tly-pay.detail.orderRef') }}</dt>
+                    <dd><code>{{ detail.order_ref }}</code></dd>
+                </template>
+                <dt>{{ $t('tly-pay.orders.column.checkout') }}</dt>
+                <dd>{{ $t(`tly-pay.orders.${detail.checkout_mode}`) }}</dd>
+                <dt>{{ $t('tly-pay.detail.checkoutOrigin') }}</dt>
+                <dd><code>{{ detail.checkout_origin }}</code></dd>
+            </dl>
+            <router-link :to="{ name: 'sw.order.detail', params: { id: detail.order_id } }">
+                {{ $t('tly-pay.detail.openOrder') }}
+            </router-link>
+        </section>
+
+        <section class="tly-pay-panel">
+            <h2 class="tly-pay-panel__title">{{ $t('tly-pay.detail.paymentTitle') }}</h2>
+            <template v-if="!detail.payment_id">
+                <span :class="['tly-pay-status', `tly-pay-status--${kind(detail.status)}`]">
+                    <span class="tly-pay-status__dot" aria-hidden="true"></span>{{ $t(`tly-pay.paymentStatus.${detail.status}`) }}
+                </span>
+                <p v-if="detail.status === 'failed'">{{ $t('tly-pay.detail.creationRejected', { code: detail.creation_err }) }}</p>
+                <p v-else>{{ $t('tly-pay.detail.creating') }}</p>
+            </template>
+            <template v-else>
+                <dl class="tly-pay-facts">
+                    <dt>{{ $t('tly-pay.orders.column.payment') }}</dt>
+                    <dd><code>{{ detail.payment_id }}</code></dd>
+                    <dt>{{ $t('tly-pay.detail.localStatus') }}</dt>
+                    <dd>
+                        <span :class="['tly-pay-status', `tly-pay-status--${kind(detail.status)}`]">
+                            <span class="tly-pay-status__dot" aria-hidden="true"></span>{{ $t(`tly-pay.paymentStatus.${detail.status}`) }}
+                        </span>
+                        <span class="tly-pay-facts__meta">{{ $t('tly-pay.detail.version', { version: detail.status_version }) }}</span>
+                    </dd>
+                    <dt>{{ $t('tly-pay.orders.column.amount') }}</dt>
+                    <dd>{{ detail.amount }} {{ detail.currency }}</dd>
+                    <template v-if="detail.client_ref">
+                        <dt>{{ $t('tly-pay.detail.clientRef') }}</dt>
+                        <dd><code>{{ detail.client_ref }}</code></dd>
+                    </template>
+                    <template v-if="detail.settlement_state && detail.settlement_state !== 'idle'">
+                        <dt>{{ $t('tly-pay.detail.settlement') }}</dt>
+                        <dd>{{ detail.settlement_state }}</dd>
+                    </template>
+                </dl>
+                <p v-if="consoleLink">
+                    <a class="sw-button sw-button--primary" :href="consoleLink" target="_blank" rel="noopener noreferrer">{{ $t('tly-pay.detail.openInTly') }}</a>
+                    <span class="tly-pay-panel__hint">{{ $t('tly-pay.detail.transfersHint') }}</span>
+                </p>
+                <h3 class="tly-pay-panel__title">{{ $t('tly-pay.detail.liveTitle') }}</h3>
+                <template v-if="detail.live">
+                    <dl class="tly-pay-facts">
+                        <dt>{{ $t('tly-pay.orders.column.status') }}</dt>
+                        <dd>
+                            <span :class="['tly-pay-status', `tly-pay-status--${kind(detail.live.status)}`]">
+                                <span class="tly-pay-status__dot" aria-hidden="true"></span>{{ $t(`tly-pay.paymentStatus.${detail.live.status}`) }}
+                            </span>
+                            <span class="tly-pay-facts__meta">{{ $t('tly-pay.detail.version', { version: detail.live.status_version }) }}</span>
+                        </dd>
+                        <template v-if="detail.live.activated_at">
+                            <dt>{{ $t('tly-pay.detail.activated') }}</dt>
+                            <dd>{{ time(detail.live.activated_at) }}</dd>
+                        </template>
+                        <dt>{{ $t('tly-pay.detail.expires') }}</dt>
+                        <dd>{{ time(detail.live.payment_expires_at) }}</dd>
+                        <dt>{{ $t('tly-pay.orders.column.updated') }}</dt>
+                        <dd>{{ time(detail.live.updated_at) }}</dd>
+                    </dl>
+                    <mt-banner v-if="detail.stale" variant="attention">
+                        {{ $t('tly-pay.detail.stale') }}
+                        <div class="tly-pay-feedback__actions">
+                            <mt-button variant="secondary" size="small" :disabled="reconciling" @click="reconcile">
+                                {{ $t('tly-pay.detail.reconcile') }}
+                            </mt-button>
+                        </div>
+                    </mt-banner>
+                </template>
+                <p v-else class="tly-pay-panel__hint">{{ $t('tly-pay.detail.unavailable') }}</p>
+            </template>
+        </section>
+
+        <section v-if="detail.payment_id" class="tly-pay-panel tly-pay-detail__wide">
+            <h2 class="tly-pay-panel__title">{{ $t('tly-pay.detail.historyTitle') }}</h2>
+            <p v-if="detail.history.length === 0">{{ $t('tly-pay.detail.historyEmpty') }}</p>
+            <ol v-else class="tly-pay-timeline">
+                <li v-for="event in detail.history" :key="event.event_id" class="tly-pay-timeline__item">
+                    <span :class="['tly-pay-status', `tly-pay-status--${kind(event.status)}`]">
+                        <span class="tly-pay-status__dot" aria-hidden="true"></span>{{ $t(`tly-pay.paymentStatus.${event.status}`) }}
+                    </span>
+                    <span class="tly-pay-facts__meta">{{ $t('tly-pay.detail.version', { version: event.version }) }}</span>
+                    <span>{{ time(event.received_at) }}</span>
+                    <span class="tly-pay-timeline__outcome">{{ event.outcome }}<template v-if="event.diag_code"> ({{ event.diag_code }})</template></span>
+                </li>
+            </ol>
+        </section>
+    </div>
+</div>
+{% endblock %}
