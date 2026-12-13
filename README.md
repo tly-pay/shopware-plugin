@@ -1,6 +1,6 @@
 # TLY Pay for Shopware
 
-Accept crypto payments in Shopware 6.7. The plugin adds the payment method **Crypto payment**: customers pay with stablecoins and coins through TLY Pay, and each payment goes to the merchant's own wallet. Version 1.0.0, technical name `TlyPay`, Composer package `tly-pay/tly-pay`, MIT license. Release notes are in [English](CHANGELOG.md) and [German](CHANGELOG_de-DE.md). More information: https://tlypay.com/integrations/shopware
+Accept crypto payments in Shopware 6.7. The plugin adds the payment method **Crypto payment**: customers pay with stablecoins and coins through TLY Pay, and each payment goes to the merchant's own wallet. Version 1.0.1, technical name `TlyPay`, Composer package `tly-pay/tly-pay`, MIT license. Release notes are in [English](CHANGELOG.md) and [German](CHANGELOG_de-DE.md). More information: https://tlypay.com/integrations/shopware
 
 Merchants install the ZIP from the TLY Pay merchant app. This repository contains exactly the files of each released ZIP, including the built Administration bundle, so you can review what you install.
 

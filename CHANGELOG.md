@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.0.1
+
+- Customers see a loading indicator on the order button until the payment window opens.
+
 # 1.0.0
 
 - First public release, for Shopware 6.7. Adds the Crypto payment method: customers pay with

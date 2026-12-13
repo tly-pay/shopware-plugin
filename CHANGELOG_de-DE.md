@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.0.1
+
+- Kunden sehen auf der Bestellschaltfläche eine Ladeanzeige, bis sich das Zahlungsfenster öffnet.
+
 # 1.0.0
 
 - Erste öffentliche Version, für Shopware 6.7. Fügt die Zahlungsart Crypto payment hinzu: Kunden

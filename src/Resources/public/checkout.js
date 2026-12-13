@@ -31,7 +31,6 @@
     let widget = null;
     let pending = null;
     let openSeq = 0;
-    let busy = false;
     let placed = null;
 
     const valid = (candidate) => !!candidate && candidate.contractVersion === 1
@@ -103,6 +102,7 @@
             const onClose = (outcome) => {
                 if (closed || expired) return;
                 closed = true;
+                window.clearTimeout(timer);
                 resolve({ paymentStatus: outcome && typeof outcome.paymentStatus === 'string' ? outcome.paymentStatus : null });
             };
             load()
@@ -113,6 +113,7 @@
                         return;
                     }
                     window.clearTimeout(timer);
+                    if (!closed) finishLoading();
                 }, (error) => {
                     window.clearTimeout(timer);
                     if (!expired) reject(error);
@@ -120,7 +121,44 @@
         });
     };
 
-    const submitButtons = () => Array.from(form.querySelectorAll('button[type="submit"]'));
+    const submitButtons = () => Array.from(form.elements).filter((button) => button.matches('button[type="submit"]'));
+    const themeLoaders = [];
+
+    // Both Shopware form plugins listen for removeLoader. A theme without either plugin
+    // gets the same indicator beside the button label.
+    const startLoading = () => {
+        form.setAttribute('aria-busy', 'true');
+        submitButtons().forEach((button) => {
+            button.setAttribute('aria-busy', 'true');
+            if (button.disabled || button.querySelector('.loader')) return;
+            const loader = document.createElement('span');
+            loader.className = 'loader';
+            loader.setAttribute('aria-hidden', 'true');
+            button.prepend(loader);
+            button.classList.add('is-loading-indicator-before');
+            button.disabled = true;
+            themeLoaders.push({ button, loader });
+        });
+    };
+
+    // Only a native indicator answers removeLoader; without one Shopware logs a warning.
+    const removeNativeLoader = () => {
+        const native = submitButtons().some((button) => button.querySelector('.loader')
+            && !themeLoaders.some((entry) => entry.button === button));
+        if (native) form.dispatchEvent(new Event('removeLoader'));
+    };
+
+    const finishLoading = () => {
+        if (!form.hasAttribute('aria-busy')) return;
+        removeNativeLoader();
+        form.removeAttribute('aria-busy');
+        submitButtons().forEach((button) => button.removeAttribute('aria-busy'));
+        themeLoaders.splice(0).forEach(({ button, loader }) => {
+            loader.remove();
+            button.classList.remove('is-loading-indicator-before');
+            button.disabled = false;
+        });
+    };
 
     let stopped = false;
     const showClosed = (status) => {
@@ -137,7 +175,7 @@
             button.type = 'button';
             button.className = 'btn btn-primary';
             button.textContent = text.continue || '';
-            button.addEventListener('click', () => pay(placed));
+            button.addEventListener('click', () => checkout());
             notice.append(message, button);
             form.appendChild(notice);
         }
@@ -147,14 +185,13 @@
     };
 
     const pay = (handoff) => {
-        if (stopped) return;
         if (handoff.mode !== 'embedded') {
             window.location.assign(handoff.hosted_url);
             return;
         }
         const notice = form.querySelector('[data-tly-pay-closed]');
         if (notice) notice.hidden = true;
-        open(handoff.payment_id).then((outcome) => {
+        return open(handoff.payment_id).then((outcome) => {
             if (paidStatuses.includes(outcome.paymentStatus)) {
                 window.location.assign(handoff.return_url);
                 return;
@@ -195,8 +232,7 @@
             const data = response.ok ? await response.json().catch(() => null) : null;
             if (handoffData(data)) {
                 placed = data;
-                pay(data);
-                return;
+                return pay(data);
             }
             const back = url.searchParams.get('return');
             window.location.assign(back && sameOrigin(back) ? back : window.location.href);
@@ -213,16 +249,28 @@
         document.close();
     };
 
-    form.addEventListener('submit', (event) => {
-        if (event.defaultPrevented) return;
-        event.preventDefault();
-        if (placed) {
-            pay(placed);
+    let busy = false;
+    const checkout = async () => {
+        if (busy || stopped) {
+            if (!form.hasAttribute('aria-busy')) removeNativeLoader();
             return;
         }
-        if (busy) return;
         busy = true;
-        place().finally(() => { busy = false; });
+        startLoading();
+        try {
+            if (placed) await pay(placed);
+            else await place();
+        } finally {
+            finishLoading();
+            busy = false;
+        }
+    };
+
+    // Let Shopware validate the form and attach its native button loaders before intercepting.
+    document.addEventListener('submit', (event) => {
+        if (event.target !== form || event.defaultPrevented) return;
+        event.preventDefault();
+        checkout();
     });
 
     load().catch(() => {

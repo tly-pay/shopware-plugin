@@ -2,7 +2,7 @@
     "name": "tly-pay/tly-pay",
     "description": "Crypto payments for Shopware 6.7 with TLY Pay: account connection, embedded checkout and order updates",
     "type": "shopware-platform-plugin",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "require": {
         "shopware/core": ">=6.7.0 <6.8.0",
